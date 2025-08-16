@@ -1,0 +1,1075 @@
+/* 
+==================================================
+dev3 solutions - Animations Stylesheet
+==================================================
+Author: dev3 solutions
+Version: 1.0
+License: MIT License
+================================================== 
+*/
+
+/* 
+Table of Contents:
+------------------
+1. Core Animations
+2. Typing Effect
+3. Scroll Animations
+4. Hover Animations
+5. Button Animations
+6. Digital Flow Effects
+7. Card Animations
+8. Particle Effects
+9. Loading Animations
+10. Text Animations
+11. Advanced Digital Effects
+*/
+
+/* ====================== 1. Core Animations ====================== */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  0% {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes zoomIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.8s ease-in-out forwards;
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.8s ease-in-out forwards;
+}
+
+.fade-in-down {
+  animation: fadeInDown 0.8s ease-in-out forwards;
+}
+
+.fade-in-left {
+  animation: fadeInLeft 0.8s ease-in-out forwards;
+}
+
+.fade-in-right {
+  animation: fadeInRight 0.8s ease-in-out forwards;
+}
+
+.zoom-in {
+  animation: zoomIn 0.8s ease-in-out forwards;
+}
+
+.spin {
+  animation: spin 1.2s linear infinite;
+}
+
+.pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Animation Delays */
+.delay-100 {
+  animation-delay: 0.1s;
+}
+
+.delay-200 {
+  animation-delay: 0.2s;
+}
+
+.delay-300 {
+  animation-delay: 0.3s;
+}
+
+.delay-400 {
+  animation-delay: 0.4s;
+}
+
+.delay-500 {
+  animation-delay: 0.5s;
+}
+
+.delay-600 {
+  animation-delay: 0.6s;
+}
+
+.delay-700 {
+  animation-delay: 0.7s;
+}
+
+.delay-800 {
+  animation-delay: 0.8s;
+}
+
+.delay-900 {
+  animation-delay: 0.9s;
+}
+
+.delay-1000 {
+  animation-delay: 1s;
+}
+
+/* ====================== 2. Typing Effect ====================== */
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes blink-caret {
+  from, to {
+    border-color: transparent;
+  }
+  50% {
+    border-color: var(--primary-color);
+  }
+}
+
+.typing-effect {
+  overflow: hidden;
+  border-right: 0.15em solid var(--primary-color);
+  white-space: nowrap;
+  margin: 0 auto;
+  letter-spacing: 0.1em;
+  animation: 
+    typing 3.5s steps(40, end),
+    blink-caret 0.75s step-end infinite;
+}
+
+/* ====================== 3. Scroll Animations ====================== */
+.reveal {
+  position: relative;
+  opacity: 0;
+  transition: all 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+}
+
+.reveal-fade-up {
+  transform: translateY(30px);
+}
+
+.reveal-fade-up.active {
+  transform: translateY(0);
+}
+
+.reveal-fade-down {
+  transform: translateY(-30px);
+}
+
+.reveal-fade-down.active {
+  transform: translateY(0);
+}
+
+.reveal-fade-left {
+  transform: translateX(-30px);
+}
+
+.reveal-fade-left.active {
+  transform: translateX(0);
+}
+
+.reveal-fade-right {
+  transform: translateX(30px);
+}
+
+.reveal-fade-right.active {
+  transform: translateX(0);
+}
+
+.reveal-zoom {
+  transform: scale(0.9);
+}
+
+.reveal-zoom.active {
+  transform: scale(1);
+}
+
+/* ====================== 4. Hover Animations ====================== */
+.hover-lift {
+  transition: transform 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+}
+
+.hover-zoom {
+  transition: transform 0.3s ease;
+}
+
+.hover-zoom:hover {
+  transform: scale(1.05);
+}
+
+.hover-rotate {
+  transition: transform 0.3s ease;
+}
+
+.hover-rotate:hover {
+  transform: rotate(3deg);
+}
+
+.hover-shadow {
+  transition: box-shadow 0.3s ease;
+}
+
+.hover-shadow:hover {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* ====================== 5. Button Animations ====================== */
+.btn-animated {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.btn-animation-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.btn-circle {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transform: scale(0);
+}
+
+.btn-animated:hover .btn-circle {
+  animation: btnRipple 0.8s ease-out;
+}
+
+@keyframes btnRipple {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(20);
+    opacity: 0;
+  }
+}
+
+.btn-gradient {
+  position: relative;
+  background-size: 200% auto;
+  transition: 0.5s;
+  background-image: linear-gradient(to right, var(--gradient-start) 0%, var(--gradient-end) 51%, var(--gradient-start) 100%);
+}
+
+.btn-gradient:hover {
+  background-position: right center;
+}
+
+/* ====================== 6. Digital Flow Effects ====================== */
+.digital-flow-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    linear-gradient(90deg, var(--background-color) 21px, transparent 1%) center, 
+    linear-gradient(var(--background-color) 21px, transparent 1%) center, 
+    rgba(var(--primary-color-rgb), 0.1);
+  background-size: 22px 22px;
+  opacity: 0.3;
+  z-index: -1;
+}
+
+.digital-line {
+  position: absolute;
+  background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+  height: 1px;
+  width: 100%;
+  opacity: 0.2;
+  z-index: -1;
+}
+
+.line-1 {
+  top: 20%;
+  animation: linePulse 15s infinite ease-in-out;
+}
+
+.line-2 {
+  top: 50%;
+  animation: linePulse 12s infinite ease-in-out;
+  animation-delay: 1s;
+}
+
+.line-3 {
+  top: 80%;
+  animation: linePulse 10s infinite ease-in-out;
+  animation-delay: 2s;
+}
+
+@keyframes linePulse {
+  0% {
+    opacity: 0.1;
+    transform: scaleX(0.1);
+  }
+  50% {
+    opacity: 0.3;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0.1;
+    transform: scaleX(0.1);
+  }
+}
+
+.circuit-line {
+  position: absolute;
+  background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+  height: 1px;
+  width: 200px;
+  z-index: -1;
+}
+
+.c-line-1 {
+  top: 30%;
+  left: 10%;
+  transform: rotate(45deg);
+  animation: circuitPulse 10s infinite ease-in-out;
+}
+
+.c-line-2 {
+  bottom: 40%;
+  right: 20%;
+  transform: rotate(-30deg);
+  animation: circuitPulse 12s infinite ease-in-out;
+  animation-delay: 1.5s;
+}
+
+.circuit-node {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  box-shadow: 0 0 10px var(--primary-color);
+  z-index: -1;
+}
+
+.node-1 {
+  top: 20%;
+  left: 15%;
+  animation: nodeBlink 3s infinite;
+}
+
+.node-2 {
+  top: 70%;
+  left: 60%;
+  animation: nodeBlink 4s infinite;
+  animation-delay: 1s;
+}
+
+.node-3 {
+  top: 40%;
+  right: 10%;
+  animation: nodeBlink 5s infinite;
+  animation-delay: 2s;
+}
+
+@keyframes circuitPulse {
+  0%, 100% {
+    opacity: 0.1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes nodeBlink {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.5);
+  }
+}
+
+/* ====================== 7. Card Animations ====================== */
+.digital-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-glow {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center, rgba(var(--primary-color-rgb), 0.1) 0%, transparent 70%);
+  animation: cardGlow 10s infinite ease-in-out;
+  z-index: -1;
+}
+
+@keyframes cardGlow {
+  0%, 100% {
+    opacity: 0.3;
+    transform: translate(-10%, -10%) scale(0.9);
+  }
+  50% {
+    opacity: 0.6;
+    transform: translate(0%, 0%) scale(1);
+  }
+}
+
+.digital-corner {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  z-index: 1;
+}
+
+.top-left {
+  top: 0;
+  left: 0;
+  border-top: 2px solid var(--primary-color);
+  border-left: 2px solid var(--primary-color);
+}
+
+.top-right {
+  top: 0;
+  right: 0;
+  border-top: 2px solid var(--primary-color);
+  border-right: 2px solid var(--primary-color);
+}
+
+.bottom-left {
+  bottom: 0;
+  left: 0;
+  border-bottom: 2px solid var(--primary-color);
+  border-left: 2px solid var(--primary-color);
+}
+
+.bottom-right {
+  bottom: 0;
+  right: 0;
+  border-bottom: 2px solid var(--primary-color);
+  border-right: 2px solid var(--primary-color);
+}
+
+.digital-flow-card {
+  position: relative;
+  background-color: var(--background-color);
+  box-shadow: var(--shadow);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+}
+
+.digital-flow-card:before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(to right, transparent, var(--primary-color), transparent);
+  transform: scaleX(0.1);
+  opacity: 0;
+  transition: all 0.5s ease;
+}
+
+.digital-flow-card:hover:before {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* ====================== 8. Particle Effects ====================== */
+.particles-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -1;
+}
+
+/* Styles for particles.js integration */
+#particles-js {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+  z-index: -1;
+}
+
+/* ====================== 9. Loading Animations ====================== */
+.loading-dots {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-dots span {
+  width: 8px;
+  height: 8px;
+  margin: 0 3px;
+  background-color: var(--primary-color);
+  border-radius: 50%;
+  display: inline-block;
+  animation: loadingDots 1.4s infinite ease-in-out both;
+}
+
+.loading-dots span:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.loading-dots span:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+@keyframes loadingDots {
+  0%, 80%, 100% { 
+    transform: scale(0);
+  }
+  40% { 
+    transform: scale(1);
+  }
+}
+
+/* Pulse Loading Animation */
+.loading-pulse {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  animation: pulse-ring 1.25s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+.loading-pulse:after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  margin: auto;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--white);
+  animation: pulse-dot 1.25s cubic-bezier(0.455, 0.03, 0.515, 0.955) -0.4s infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.33);
+  }
+  80%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-dot {
+  0% {
+    transform: scale(0.8);
+  }
+  50% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(0.8);
+  }
+}
+
+/* ====================== 10. Text Animations ====================== */
+.text-gradient {
+  background-size: 200% 200%;
+  animation: gradientShift 5s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.title-underline {
+  width: 80px;
+  height: 3px;
+  margin: 1.5rem auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.title-underline:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+  animation: underlineFlow 2s linear infinite;
+  background-size: 200% 100%;
+}
+
+@keyframes underlineFlow {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+.fade-in-text {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeInText 0.6s ease forwards;
+  animation-delay: 0.3s;
+}
+
+@keyframes fadeInText {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ====================== 11. Advanced Digital Effects ====================== */
+.digital-flow-item {
+  position: relative;
+}
+
+.contact-icon-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  position: relative;
+  z-index: 1;
+}
+
+.icon-particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.icon-particles:before, .icon-particles:after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: particleFloat 3s infinite ease-in-out;
+}
+
+.icon-particles:after {
+  width: 5px;
+  height: 5px;
+  animation-delay: 1s;
+  animation-duration: 4s;
+}
+
+@keyframes particleFloat {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(5);
+    opacity: 0;
+  }
+}
+
+.info-line {
+  width: 0;
+  height: 1px;
+  background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+  margin-top: 0.5rem;
+  transition: width 0.6s ease;
+}
+
+.digital-flow-item:hover .info-line {
+  width: 100%;
+}
+
+.digital-input {
+  position: relative;
+}
+
+.input-focus-effect {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+  transition: width 0.3s ease;
+}
+
+.form-control:focus ~ .input-focus-effect {
+  width: 100%;
+}
+
+.digital-btn {
+  position: relative;
+  background: transparent;
+  border: 1px solid var(--primary-color);
+  color: var(--primary-color);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.digital-btn:hover {
+  color: var(--white);
+  background-color: var(--primary-color);
+}
+
+.btn-glow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, var(--primary-color) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.digital-btn:hover .btn-glow {
+  opacity: 0.3;
+}
+
+.quote-icon {
+  position: relative;
+  color: var(--primary-color);
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.quote-glow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, var(--primary-color) 0%, transparent 70%);
+  opacity: 0.2;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  animation: quoteGlow 3s infinite ease-in-out;
+}
+
+@keyframes quoteGlow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.2;
+  }
+  50% {
+    transform: scale(1.5);
+    opacity: 0.3;
+  }
+}
+
+.digital-social {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.social-link {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  color: var(--white);
+  font-size: 1.25rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.social-link:hover {
+  transform: translateY(-5px);
+  color: var(--white);
+}
+
+.social-ripple {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  transform: scale(0);
+  z-index: -1;
+}
+
+.social-link:hover .social-ripple {
+  animation: socialRipple 0.8s ease-out;
+}
+
+@keyframes socialRipple {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* Rating Stars Animation */
+.rating-star {
+  display: inline-block;
+  margin-right: 2px;
+  transform: scale(0);
+  animation: starPop 0.3s ease forwards;
+}
+
+.rating-star:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.rating-star:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.rating-star:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.rating-star:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+.rating-star:nth-child(5) {
+  animation-delay: 0.5s;
+}
+
+@keyframes starPop {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Client Image Border Animation */
+.client-img-border {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: var(--primary-color);
+  animation: spinBorder 3s linear infinite;
+  z-index: 1;
+}
+
+@keyframes spinBorder {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Card Glitch Effect for Tech Company Feel */
+.glitch-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.glitch-card:hover:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent 0%, rgba(var(--primary-color-rgb), 0.2) 50%, transparent 100%);
+  animation: glitchScan 1.5s linear;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@keyframes glitchScan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+/* Back to Top Button Animation */
+.back-to-top {
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s ease;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+  animation: pulseButton 2s infinite;
+}
+
+@keyframes pulseButton {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(var(--primary-color-rgb), 0.7);
+  }
+  70% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 10px rgba(var(--primary-color-rgb), 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(var(--primary-color-rgb), 0);
+  }
+}
+
+/* Responsive Animations */
+@media (max-width: 768px) {
+  .typing-effect {
+    white-space: normal;
+    border-right: none;
+    animation: none;
+  }
+  
+  .digital-flow-bg {
+    background-size: 15px 15px;
+  }
+  
+  .digital-line {
+    display: none;
+  }
+  
+  .circuit-line, .circuit-node {
+    display: none;
+  }
+}

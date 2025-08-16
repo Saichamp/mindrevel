@@ -1,0 +1,1820 @@
+/* 
+==================================================
+dev3 solutions - Components Stylesheet
+==================================================
+Author: dev3 solutions
+Version: 1.0
+License: MIT License
+================================================== 
+*/
+
+/* 
+Table of Contents:
+------------------
+1. Advanced Buttons
+2. Custom Cards
+3. Team Member Components
+4. Testimonial Cards
+5. AR Viewer Components
+6. Digital Flow Elements
+7. Three.js Canvas Styling
+8. Custom Modals
+9. Service Blocks
+10. Project Showcase
+11. Custom Inputs
+12. Loading Animations
+13. Timeline Components
+14. Badges & Labels
+15. Advanced Shadows
+*/
+
+/* ====================== 1. Advanced Buttons ====================== */
+.btn-gradient-modern {
+  position: relative;
+  background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+  color: var(--white);
+  border-radius: var(--border-radius-lg);
+  padding: 1rem 2.5rem;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  border: none;
+  overflow: hidden;
+  z-index: 1;
+  box-shadow: 0 5px 15px rgba(var(--primary-color-rgb), 0.3);
+}
+
+.btn-gradient-modern:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to left, var(--gradient-start), var(--gradient-end));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.btn-gradient-modern:hover {
+  color: var(--white);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(var(--primary-color-rgb), 0.4);
+}
+
+.btn-gradient-modern:hover:before {
+  opacity: 1;
+}
+
+.btn-outline-modern {
+  position: relative;
+  background: transparent;
+  color: var(--primary-color);
+  border: 2px solid var(--primary-color);
+  border-radius: var(--border-radius-lg);
+  padding: 0.9rem 2.4rem;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.btn-outline-modern:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: all 0.3s ease;
+  z-index: -1;
+}
+
+.btn-outline-modern:hover {
+  color: var(--white);
+  border-color: transparent;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(var(--primary-color-rgb), 0.3);
+}
+
+.btn-outline-modern:hover:before {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.btn-3d {
+  position: relative;
+  background: var(--primary-color);
+  color: var(--white);
+  border: none;
+  border-radius: var(--border-radius-lg);
+  padding: 1rem 2.5rem;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  transition: all 0.2s ease;
+  box-shadow: 0 6px 0 var(--primary-dark);
+  top: 0;
+}
+
+.btn-3d:hover {
+  color: var(--white);
+  background: var(--primary-light);
+  box-shadow: 0 4px 0 var(--primary-dark);
+  top: 2px;
+}
+
+.btn-3d:active {
+  box-shadow: 0 0 0 var(--primary-dark);
+  top: 6px;
+}
+
+.btn-glow {
+  position: relative;
+  background: var(--primary-color);
+  color: var(--white);
+  border: none;
+  border-radius: var(--border-radius-lg);
+  padding: 1rem 2.5rem;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  animation: glowingButton 2s infinite;
+  box-shadow: 0 0 10px var(--primary-color);
+}
+
+@keyframes glowingButton {
+  0% {
+    box-shadow: 0 0 5px var(--primary-color);
+  }
+  50% {
+    box-shadow: 0 0 20px var(--primary-color), 0 0 30px var(--primary-light);
+  }
+  100% {
+    box-shadow: 0 0 5px var(--primary-color);
+  }
+}
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-icon i {
+  transition: transform 0.3s ease;
+}
+
+.btn-icon:hover i {
+  transform: translateX(4px);
+}
+
+.btn-circle {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-size: 1.25rem;
+}
+
+.btn-pill-group {
+  display: inline-flex;
+  border-radius: var(--border-radius-pill);
+  overflow: hidden;
+}
+
+.btn-pill-group .btn {
+  border-radius: 0;
+  margin: 0;
+  flex: 1;
+}
+
+.btn-pill-group .btn:first-child {
+  border-top-left-radius: var(--border-radius-pill);
+  border-bottom-left-radius: var(--border-radius-pill);
+}
+
+.btn-pill-group .btn:last-child {
+  border-top-right-radius: var(--border-radius-pill);
+  border-bottom-right-radius: var(--border-radius-pill);
+}
+
+/* ====================== 2. Custom Cards ====================== */
+.glassmorphism-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: var(--border-radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  transition: all 0.3s ease;
+}
+
+[data-theme="dark"] .glassmorphism-card {
+  background: rgba(30, 30, 30, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glassmorphism-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.gradient-border-card {
+  position: relative;
+  background-color: var(--background-color);
+  border-radius: var(--border-radius-lg);
+  padding: 2rem;
+  z-index: 1;
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.gradient-border-card:before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, var(--gradient-start), var(--gradient-end));
+  border-radius: calc(var(--border-radius-lg) + 2px);
+  z-index: -1;
+}
+
+.gradient-border-card:after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--background-color);
+  border-radius: var(--border-radius-lg);
+  z-index: -1;
+}
+
+.gradient-border-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+.neon-card {
+  position: relative;
+  background-color: var(--background-color);
+  border-radius: var(--border-radius-lg);
+  padding: 2rem;
+  box-shadow: 
+    0 0 5px rgba(var(--primary-color-rgb), 0.3),
+    0 0 10px rgba(var(--primary-color-rgb), 0.2),
+    0 0 15px rgba(var(--primary-color-rgb), 0.1);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(var(--primary-color-rgb), 0.2);
+}
+
+.neon-card:hover {
+  box-shadow: 
+    0 0 10px rgba(var(--primary-color-rgb), 0.4),
+    0 0 20px rgba(var(--primary-color-rgb), 0.3),
+    0 0 30px rgba(var(--primary-color-rgb), 0.2);
+  transform: translateY(-5px);
+}
+
+.tech-card {
+  position: relative;
+  background-color: var(--background-color);
+  border-radius: var(--border-radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.tech-card:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(to bottom, var(--gradient-start), var(--gradient-end));
+  transition: all 0.3s ease;
+}
+
+.tech-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.tech-card:hover:before {
+  width: 6px;
+}
+
+.digital-flow-card {
+  position: relative;
+  background-color: var(--background-color);
+  border-radius: var(--border-radius-lg);
+  padding: 2.5rem;
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.digital-flow-card:before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background: 
+    linear-gradient(90deg, transparent 50%, rgba(var(--primary-color-rgb), 0.05) 50%),
+    linear-gradient(rgba(var(--primary-color-rgb), 0.05) 50%, transparent 50%);
+  background-size: 20px 20px;
+  opacity: 0.2;
+  z-index: -1;
+}
+
+.digital-flow-card:after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(to right, transparent, var(--primary-color), transparent);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.5s ease;
+}
+
+.digital-flow-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.digital-flow-card:hover:after {
+  transform: scaleX(1);
+}
+
+/* ====================== 3. Team Member Components ====================== */
+.team-card-modern {
+  position: relative;
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  background-color: var(--background-color);
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.team-card-modern:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lg);
+}
+
+.team-img-modern {
+  position: relative;
+  overflow: hidden;
+  height: 300px;
+  background-color: var(--light-gray);
+}
+
+.team-img-modern img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: all 0.5s ease;
+}
+
+.team-card-modern:hover .team-img-modern img {
+  transform: scale(1.1);
+}
+
+.team-social-modern {
+  position: absolute;
+  bottom: -60px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.25rem 0;
+  background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+  transition: all 0.3s ease;
+  z-index: 1;
+}
+
+.team-card-modern:hover .team-social-modern {
+  bottom: 0;
+}
+
+.team-social-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--border-radius-circle);
+  background-color: rgba(255, 255, 255, 0.2);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.team-social-icon:hover {
+  background-color: var(--white);
+  color: var(--primary-color);
+  transform: translateY(-5px);
+}
+
+.team-info-modern {
+  padding: 1.75rem;
+  text-align: center;
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.team-info-modern:before {
+  content: '';
+  position: absolute;
+  top: -80px;
+  left: -80px;
+  width: 160px;
+  height: 160px;
+  background: linear-gradient(45deg, var(--gradient-start), var(--gradient-end));
+  border-radius: 50%;
+  opacity: 0.05;
+  z-index: -1;
+  transition: all 0.3s ease;
+}
+
+.team-card-modern:hover .team-info-modern:before {
+  transform: scale(2);
+}
+
+.team-name-modern {
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+}
+
+.team-role-modern {
+  color: var(--primary-color);
+  font-weight: 500;
+  margin-bottom: 1.25rem;
+  position: relative;
+  display: inline-block;
+}
+
+.team-role-modern:after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 2px;
+  background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+}
+
+.team-bio-modern p {
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+.team-skills-modern {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.team-skills-modern .badge {
+  padding: 0.5rem 1rem;
+  border-radius: var(--border-radius-pill);
+  font-weight: 500;
+  font-size: 0.8rem;
+}
+
+/* ====================== 4. Testimonial Cards ====================== */
+.testimonial-card-modern {
+  position: relative;
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  background-color: var(--background-color);
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+  padding: 2.5rem;
+}
+
+.testimonial-card-modern:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lg);
+}
+
+.testimonial-card-modern:before {
+  content: '"';
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-size: 6rem;
+  line-height: 1;
+  font-family: Georgia, serif;
+  color: rgba(var(--primary-color-rgb), 0.1);
+}
+
+.testimonial-rating-modern {
+  margin-bottom: 1.5rem;
+  display: flex;
+}
+
+.testimonial-rating-modern i {
+  color: #FFC107;
+  margin-right: 0.25rem;
+  font-size: 1.25rem;
+}
+
+.testimonial-text-modern {
+  font-style: italic;
+  margin-bottom: 1.75rem;
+  position: relative;
+  z-index: 1;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.testimonial-info-modern {
+  display: flex;
+  align-items: center;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.testimonial-avatar-modern {
+  width: 70px;
+  height: 70px;
+  border-radius: var(--border-radius-circle);
+  overflow: hidden;
+  margin-right: 1.25rem;
+  border: 3px solid var(--light-gray);
+  position: relative;
+  z-index: 1;
+}
+
+.testimonial-avatar-modern:before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, var(--gradient-start), var(--gradient-end));
+  z-index: -1;
+  animation: rotateGradient 3s linear infinite;
+}
+
+@keyframes rotateGradient {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.testimonial-avatar-modern img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.testimonial-meta-modern h5 {
+  font-size: 1.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.testimonial-meta-modern p {
+  font-size: 0.95rem;
+  color: var(--medium-gray);
+  margin: 0;
+}
+
+/* ====================== 5. AR Viewer Components ====================== */
+.ar-experience {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  z-index: 9999;
+  display: none;
+  overflow: hidden;
+}
+
+.ar-instructions {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.ar-instructions-content {
+  background-color: var(--background-color);
+  border-radius: var(--border-radius-lg);
+  padding: 2rem;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+}
+
+.ar-instructions-content h3 {
+  margin-bottom: 1rem;
+  color: var(--primary-color);
+}
+
+.ar-instructions-content ul {
+  text-align: left;
+  margin: 1.5rem 0;
+  padding-left: 1.5rem;
+}
+
+.ar-close-button {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: var(--background-color);
+  border: none;
+  color: var(--text-color);
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10001;
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.ar-close-button:hover {
+  background-color: var(--primary-color);
+  color: var(--white);
+  transform: rotate(90deg);
+}
+
+.ar-not-supported {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+}
+
+.ar-message-content {
+  background-color: var(--background-color);
+  border-radius: var(--border-radius-lg);
+  padding: 2rem;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+}
+
+.ar-loading {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.ar-loading-spinner {
+  width: 60px;
+  height: 60px;
+  border: 5px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: var(--primary-color);
+  animation: spin 1s ease-in-out infinite;
+  margin-bottom: 1rem;
+}
+
+.ar-loading p {
+  color: var(--white);
+  font-size: 1.25rem;
+}
+
+.ar-button {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+  color: var(--white);
+  border-radius: var(--border-radius-pill);
+  font-weight: 600;
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.ar-button:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.ar-button i {
+  margin-right: 0.5rem;
+}
+
+/* ====================== 6. Digital Flow Elements ====================== */
+.digital-flow-section {
+  position: relative;
+  overflow: hidden;
+  padding: 5rem 0;
+}
+
+.digital-flow-section:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(var(--primary-color-rgb), 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--primary-color-rgb), 0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+  z-index: -1;
+}
+
+.digital-line-horizontal {
+  position: absolute;
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(to right, transparent, var(--primary-color), transparent);
+  opacity: 0.2;
+}
+
+.digital-line-vertical {
+  position: absolute;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, var(--primary-color), transparent);
+  opacity: 0.2;
+}
+
+.digital-node {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  box-shadow: 0 0 10px var(--primary-color);
+  animation: nodePulse 3s infinite;
+}
+
+@keyframes nodePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.5);
+    opacity: 1;
+  }
+}
+
+.digital-flow-heading {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 2rem;
+}
+
+.digital-flow-heading:after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 50px;
+  height: 3px;
+  background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+}
+
+.digital-flow-text {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.digital-flow-text:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(to bottom, var(--gradient-start), var(--gradient-end));
+}
+
+.digital-flow-item {
+  position: relative;
+  padding: 1.5rem;
+  background-color: var(--background-color);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.digital-flow-item:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.digital-flow-item:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    linear-gradient(45deg, transparent 49.5%, rgba(var(--primary-color-rgb), 0.1) 49.5%, rgba(var(--primary-color-rgb), 0.1) 50.5%, transparent 50.5%);
+  background-size: 10px 10px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.digital-flow-item:hover:before {
+  opacity: 1;
+}
+
+.digital-flow-icon {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--border-radius-circle);
+  background: linear-gradient(45deg, rgba(var(--primary-color-rgb), 0.1), rgba(var(--secondary-color-rgb), 0.1));
+  margin-bottom: 1.25rem;
+  position: relative;
+  z-index: 1;
+}
+
+.digital-flow-icon i {
+  font-size: 1.75rem;
+  color: var(--primary-color);
+  transition: all 0.3s ease;
+}
+
+.digital-flow-item:hover .digital-flow-icon i {
+  transform: rotateY(360deg);
+  color: var(--secondary-color);
+}
+
+/* ====================== 7. Three.js Canvas Styling ====================== */
+.three-js-container {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.three-js-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.three-js-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.three-js-container:hover .three-js-overlay {
+  opacity: 1;
+}
+
+.three-js-controls {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 1rem;
+  z-index: 2;
+}
+
+.three-js-control-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--border-radius-circle);
+  background-color: var(--background-color);
+  border: none;
+  color: var(--text-color);
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.three-js-control-btn:hover {
+  background-color: var(--primary-color);
+  color: var(--white);
+  transform: translateY(-3px);
+}
+
+.three-js-fullscreen-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--border-radius-circle);
+  background-color: var(--background-color);
+  border: none;
+  color: var(--text-color);
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.three-js-fullscreen-btn:hover {
+  background-color: var(--primary-color);
+  color: var(--white);
+  transform: translateY(-3px);
+}
+
+/* ====================== 8. Custom Modals ====================== */
+.modal-modern .modal-content {
+  border: none;
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-modern .modal-header {
+  background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+  color: var(--white);
+  border-bottom: none;
+  padding: 1.5rem;
+}
+
+.modal-modern .modal-title {
+  font-weight: 600;
+}
+
+.modal-modern .modal-header .btn-close {
+  color: var(--white);
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+.modal-modern .modal-header .btn-close:hover {
+  opacity: 1;
+}
+
+.modal-modern .modal-body {
+  padding: 2rem;
+}
+
+.modal-modern .modal-footer {
+  border-top: none;
+  padding: 1.5rem;
+}
+
+.modal-modern .modal-footer .btn {
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--border-radius-pill);
+}
+
+.modal-backdrop.show {
+  opacity: 0.7;
+}
+
+/* ====================== 9. Service Blocks ====================== */
+.service-block-modern {
+  position: relative;
+  padding: 2.5rem;
+  background-color: var(--background-color);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+  overflow: hidden;
+  z-index: 1;
+  height: 100%;
+}
+
+.service-block-modern:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lg);
+}
+
+.service-block-modern:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100px;
+  height: 100px;
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  border-radius: 0 0 0 100%;
+  opacity: 0.1;
+  transition: all 0.3s ease;
+  z-index: -1;
+}
+
+.service-block-modern:hover:before {
+  width: 150px;
+  height: 150px;
+}
+
+.service-icon-modern {
+  width: 80px;
+  height: 80px;
+  line-height: 80px;
+  text-align: center;
+  border-radius: var(--border-radius-circle);
+  background: linear-gradient(45deg, rgba(var(--primary-color-rgb), 0.1), rgba(var(--secondary-color-rgb), 0.1));
+  margin-bottom: 1.75rem;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.service-icon-modern i {
+  font-size: 2.25rem;
+  background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: all 0.3s ease;
+}
+
+.service-block-modern:hover .service-icon-modern i {
+  transform: rotateY(360deg);
+}
+
+.service-title-modern {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+  position: relative;
+  padding-bottom: 1rem;
+}
+
+.service-title-modern:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 50px;
+  height: 2px;
+  background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+  transition: all 0.3s ease;
+}
+
+.service-block-modern:hover .service-title-modern:after {
+  width: 80px;
+}
+
+.service-features {
+  margin: 1.5rem 0;
+}
+
+.service-feature-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+}
+
+.service-feature-icon {
+  color: var(--primary-color);
+  margin-right: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.service-feature-text {
+  font-size: 0.95rem;
+}
+
+.service-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--primary-color);
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+}
+
+.service-link i {
+  margin-left: 0.5rem;
+  transition: transform 0.3s ease;
+}
+
+.service-link:hover {
+  color: var(--primary-dark);
+}
+
+.service-link:hover i {
+  transform: translateX(5px);
+}
+
+/* ====================== 10. Project Showcase ====================== */
+.project-showcase {
+  position: relative;
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.project-showcase:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lg);
+}
+
+.project-showcase-img {
+  position: relative;
+  height: 300px;
+  overflow: hidden;
+}
+
+.project-showcase-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: all 0.5s ease;
+}
+
+.project-showcase:hover .project-showcase-img img {
+  transform: scale(1.1);
+}
+
+.project-showcase-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.7));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.project-showcase:hover .project-showcase-overlay {
+  opacity: 1;
+}
+
+.project-showcase-category {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background-color: var(--primary-color);
+  color: var(--white);
+  padding: 0.5rem 1rem;
+  border-radius: var(--border-radius-pill);
+  font-size: 0.85rem;
+  font-weight: 600;
+  z-index: 1;
+}
+
+.project-showcase-content {
+  padding: 2rem;
+  background-color: var(--background-color);
+}
+
+.project-showcase-title {
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+}
+
+.project-showcase-description {
+  margin-bottom: 1.25rem;
+  font-size: 0.95rem;
+}
+
+.project-showcase-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.project-showcase-tech span {
+  background-color: var(--light-gray);
+  color: var(--dark-gray);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--border-radius-pill);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.project-showcase-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.project-showcase-link {
+  color: var(--primary-color);
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.project-showcase-link i {
+  margin-left: 0.5rem;
+  transition: transform 0.3s ease;
+}
+
+.project-showcase-link:hover {
+  color: var(--primary-dark);
+}
+
+.project-showcase-link:hover i {
+  transform: translateX(5px);
+}
+
+.project-showcase-stats {
+  display: flex;
+  gap: 1rem;
+}
+
+.project-showcase-stat {
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+  color: var(--medium-gray);
+}
+
+.project-showcase-stat i {
+  margin-right: 0.35rem;
+}
+
+/* ====================== 11. Custom Inputs ====================== */
+.input-modern {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.input-modern input,
+.input-modern textarea,
+.input-modern select {
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.input-modern input:focus,
+.input-modern textarea:focus,
+.input-modern select:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(var(--primary-color-rgb), 0.25);
+  outline: none;
+}
+
+.input-modern label {
+  position: absolute;
+  top: 50%;
+  left: 1rem;
+  transform: translateY(-50%);
+  color: var(--medium-gray);
+  font-size: 1rem;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.input-modern textarea ~ label {
+  top: 1rem;
+  transform: none;
+}
+
+.input-modern input:focus ~ label,
+.input-modern textarea:focus ~ label,
+.input-modern select:focus ~ label,
+.input-modern input:not(:placeholder-shown) ~ label,
+.input-modern textarea:not(:placeholder-shown) ~ label,
+.input-modern select:not(:placeholder-shown) ~ label {
+  top: -10px;
+  left: 10px;
+  font-size: 0.85rem;
+  padding: 0 5px;
+  color: var(--primary-color);
+  background-color: var(--background-color);
+}
+
+.input-modern-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+  transition: all 0.3s ease;
+}
+
+.input-modern input:focus ~ .input-modern-line,
+.input-modern textarea:focus ~ .input-modern-line,
+.input-modern select:focus ~ .input-modern-line {
+  width: 100%;
+}
+
+.checkbox-modern {
+  position: relative;
+  padding-left: 2rem;
+  cursor: pointer;
+  user-select: none;
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+.checkbox-modern input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkbox-modern-checkmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 20px;
+  width: 20px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  background-color: var(--background-color);
+  transition: all 0.3s ease;
+}
+
+.checkbox-modern:hover input ~ .checkbox-modern-checkmark {
+  border-color: var(--primary-color);
+}
+
+.checkbox-modern input:checked ~ .checkbox-modern-checkmark {
+  background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+  border-color: transparent;
+}
+
+.checkbox-modern-checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+.checkbox-modern input:checked ~ .checkbox-modern-checkmark:after {
+  display: block;
+}
+
+.checkbox-modern .checkbox-modern-checkmark:after {
+  left: 7px;
+  top: 3px;
+  width: 6px;
+  height: 12px;
+  border: solid var(--white);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* ====================== 12. Loading Animations ====================== */
+.loading-spinner {
+  display: inline-block;
+  width: 50px;
+  height: 50px;
+  border: 3px solid rgba(var(--primary-color-rgb), 0.3);
+  border-radius: 50%;
+  border-top-color: var(--primary-color);
+  animation: spin 1s ease-in-out infinite;
+}
+
+.loading-pulse {
+  display: inline-block;
+  position: relative;
+  width: 50px;
+  height: 50px;
+}
+
+.loading-pulse:before, 
+.loading-pulse:after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--primary-color);
+  opacity: 0.6;
+  animation: pulse-wave 2s ease-out infinite;
+}
+
+.loading-pulse:after {
+  animation-delay: 1s;
+}
+
+@keyframes pulse-wave {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.loading-dots {
+  display: inline-flex;
+  align-items: center;
+}
+
+.loading-dots span {
+  width: 10px;
+  height: 10px;
+  margin: 0 3px;
+  background-color: var(--primary-color);
+  border-radius: 50%;
+  display: inline-block;
+  animation: dot-pulse 1.4s infinite ease-in-out both;
+}
+
+.loading-dots span:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.loading-dots span:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+@keyframes dot-pulse {
+  0%, 80%, 100% { 
+    transform: scale(0);
+  }
+  40% { 
+    transform: scale(1);
+  }
+}
+
+.loading-bar {
+  width: 200px;
+  height: 5px;
+  background-color: var(--light-gray);
+  border-radius: var(--border-radius-pill);
+  overflow: hidden;
+  position: relative;
+}
+
+.loading-bar:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 50%;
+  background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+  border-radius: var(--border-radius-pill);
+  animation: loading-bar 2s infinite ease-in-out;
+}
+
+@keyframes loading-bar {
+  0% {
+    left: -50%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* ====================== 13. Timeline Components ====================== */
+.timeline-modern {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.timeline-modern::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  background: linear-gradient(to bottom, var(--gradient-start), var(--gradient-end));
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  margin-left: -3px;
+  border-radius: var(--border-radius-pill);
+}
+
+.timeline-container-modern {
+  padding: 10px 40px;
+  position: relative;
+  background-color: inherit;
+  width: 50%;
+}
+
+.timeline-container-modern::after {
+  content: '';
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  right: -13px;
+  background-color: var(--background-color);
+  border: 4px solid var(--primary-color);
+  top: 15px;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.left-modern {
+  left: 0;
+}
+
+.right-modern {
+  left: 50%;
+}
+
+.left-modern::before {
+  content: " ";
+  height: 0;
+  position: absolute;
+  top: 22px;
+  width: 0;
+  z-index: 1;
+  right: 30px;
+  border: medium solid var(--background-color);
+  border-width: 10px 0 10px 10px;
+  border-color: transparent transparent transparent var(--background-color);
+}
+
+.right-modern::before {
+  content: " ";
+  height: 0;
+  position: absolute;
+  top: 22px;
+  width: 0;
+  z-index: 1;
+  left: 30px;
+  border: medium solid var(--background-color);
+  border-width: 10px 10px 10px 0;
+  border-color: transparent var(--background-color) transparent transparent;
+}
+
+.right-modern::after {
+  left: -13px;
+}
+
+.timeline-content-modern {
+  padding: 20px 30px;
+  background-color: var(--background-color);
+  position: relative;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.timeline-content-modern:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.timeline-date-modern {
+  background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+  color: var(--white);
+  padding: 0.5rem 1rem;
+  border-radius: var(--border-radius-pill);
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+.timeline-title-modern {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.timeline-description-modern {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* ====================== 14. Badges & Labels ====================== */
+.badge-modern {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: var(--border-radius-pill);
+  background-color: var(--primary-color);
+  color: var(--white);
+}
+
+.badge-outline {
+  background-color: transparent;
+  border: 1px solid var(--primary-color);
+  color: var(--primary-color);
+}
+
+.badge-gradient {
+  background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+  color: var(--white);
+}
+
+.badge-soft {
+  background-color: rgba(var(--primary-color-rgb), 0.1);
+  color: var(--primary-color);
+}
+
+.badge-rounded {
+  border-radius: var(--border-radius);
+}
+
+.badge-large {
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+}
+
+.badge-small {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+}
+
+.label-modern {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: var(--border-radius);
+  background-color: var(--light-gray);
+  color: var(--dark-gray);
+}
+
+.label-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.label-icon i {
+  font-size: 1rem;
+}
+
+.label-primary {
+  background-color: var(--primary-color);
+  color: var(--white);
+}
+
+.label-secondary {
+  background-color: var(--secondary-color);
+  color: var(--white);
+}
+
+.label-success {
+  background-color: var(--success-color);
+  color: var(--white);
+}
+
+.label-danger {
+  background-color: var(--danger-color);
+  color: var(--white);
+}
+
+.label-warning {
+  background-color: var(--warning-color);
+  color: var(--dark);
+}
+
+.label-info {
+  background-color: var(--info-color);
+  color: var(--white);
+}
+
+/* ====================== 15. Advanced Shadows ====================== */
+.shadow-soft {
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.shadow-hard {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.shadow-inner {
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.shadow-none {
+  box-shadow: none !important;
+}
+
+.shadow-primary {
+  box-shadow: 0 5px 15px rgba(var(--primary-color-rgb), 0.3);
+}
+
+.shadow-primary-lg {
+  box-shadow: 0 10px 30px rgba(var(--primary-color-rgb), 0.4);
+}
+
+.shadow-bottom {
+  box-shadow: 0 5px 10px -5px rgba(0, 0, 0, 0.1);
+}
+
+.shadow-top {
+  box-shadow: 0 -5px 10px -5px rgba(0, 0, 0, 0.1);
+}
+
+.shadow-left {
+  box-shadow: -5px 0 10px -5px rgba(0, 0, 0, 0.1);
+}
+
+.shadow-right {
+  box-shadow: 5px 0 10px -5px rgba(0, 0, 0, 0.1);
+}
+
+.shadow-hover {
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.shadow-hover:hover {
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  transform: translateY(-5px);
+}
+
+.shadow-hover-primary {
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.shadow-hover-primary:hover {
+  box-shadow: 0 15px 35px rgba(var(--primary-color-rgb), 0.3);
+  transform: translateY(-5px);
+}
